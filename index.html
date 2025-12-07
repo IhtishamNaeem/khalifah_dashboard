@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Khalifah Dashboard - Upper Mid Level</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0b0c10;
+            --panel-bg: #1f2833;
+            --text-main: #c5c6c7;
+            --highlight-cyan: #66fcf1; /* Cyber Cyan */
+            --highlight-red: #fc4445; /* Alert Red */
+            --highlight-gold: #ffd700; /* Legacy Gold */
+            --border-dim: rgba(102, 252, 241, 0.2);
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            /* Grid Background for HUD effect */
+            background-image: 
+                linear-gradient(rgba(102, 252, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102, 252, 241, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .dashboard-container {
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid var(--border-dim);
+            padding: 30px;
+            position: relative;
+            background: rgba(11, 12, 16, 0.95);
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        /* Top HUD Bar */
+        .hud-top {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--highlight-cyan);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .hud-title h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: var(--text-main);
+            line-height: 0.9;
+        }
+        .hud-title span { color: var(--highlight-cyan); }
+        
+        .hud-stats {
+            text-align: right;
+            font-size: 0.9em;
+            color: var(--highlight-cyan);
+        }
+
+        /* Grid Layout */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border-left: 3px solid var(--border-dim);
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Panel Header */
+        .panel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .panel-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .panel-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4em;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        /* Content Styles */
+        .mission-text {
+            font-size: 0.95em;
+            color: #aebec4;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .action-point {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            border-left: 2px solid;
+        }
+
+        /* Specific Colors for Modules */
+        .mod-ilm { border-color: var(--highlight-cyan); }
+        .mod-ilm .panel-icon { color: var(--highlight-cyan); }
+        
+        .mod-wealth { border-color: var(--highlight-gold); }
+        .mod-wealth .panel-icon { color: var(--highlight-gold); }
+
+        .mod-impact { border-color: var(--highlight-red); }
+        .mod-impact .panel-icon { color: var(--highlight-red); }
+
+        .mod-legacy { border-color: #bd93f9; } /* Purple */
+        .mod-legacy .panel-icon { color: #bd93f9; }
+
+        .tag {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            border-top: 1px solid var(--border-dim);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9em;
+        }
+
+        .system-status {
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--highlight-cyan);
+        }
+
+        .social-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 15px;
+            border-bottom: 1px solid var(--highlight-cyan);
+            transition: color 0.3s;
+        }
+        .social-links a:hover { color: var(--highlight-cyan); }
+
+        /* Print Fixes */
+        @media print {
+            body { background-color: #0b0c10 !important; -webkit-print-color-adjust: exact; }
+            .dashboard-container { width: 100%; border: 2px solid #333; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="hud-top">
+        <div class="hud-title">
+            <h1>THE KHALIFAH <span>DASHBOARD</span> 🌍</h1>
+            <div style="font-size: 0.8em; letter-spacing: 2px; margin-top:5px;">High-Performance Leadership & Legacy Protocol</div>
+        </div>
+        <div class="hud-stats">
+            LEVEL: UPPER-MID<br>
+            STATUS: <span style="color:#0f0">ONLINE</span><br>
+            SYSTEM: LEGACY_MODE
+        </div>
+    </div>
+
+    <div class="grid-layout">
+        
+        <div class="panel mod-ilm">
+            <div class="panel-header">
+                <span class="panel-icon">🧠</span>
+                <span class="panel-title">1. Intellectual Asset (Ilm)</span>
+            </div>
+            <div class="mission-text">
+                এই লেভেলে শুধু "বই পড়া" যথেষ্ট নয়। আপনাকে কনজিউমার থেকে "প্রডিউসার" হতে হবে।
+            </div>
+            <div class="action-point" style="border-color: var(--highlight-cyan);">
+                <span class="tag" style="color:var(--highlight-cyan)">Directive:</span>
+                প্রতিদিন ৩০ মিনিট তাফসির বা হাদিসের গভীরে স্টাডি করুন। এবং সপ্তাহে অন্তত ১ দিন যা শিখেছেন তা পরিবার বা বন্ধুদের শেখান (Teach to Learn)।
+            </div>
+        </div>
+
+        <div class="panel mod-wealth">
+            <div class="panel-header">
+                <span class="panel-icon">📈</span>
+                <span class="panel-title">2. Financial Jihad</span>
+            </div>
+            <div class="mission-text">
+                একজন মুমিন শক্তিশালী অর্থনীতি ছাড়া উম্মাহর বড় খেদমত করতে পারে না। হালাল উপার্জনকে ইবাদত হিসেবে দেখুন।
+            </div>
+            <div class="action-point" style="border-color: var(--highlight-gold);">
+                <span class="tag" style="color:var(--highlight-gold)">Directive:</span>
+                আপনার আয়ের একটি অংশ "অটোমেটেড সাদাকাহ" সিস্টেমে ফেলুন। এমন অ্যাসেট তৈরি করুন যা আপনি ঘুমালেও উম্মাহর জন্য রেভিনিউ জেনারেট করে।
+            </div>
+        </div>
+
+        <div class="panel mod-impact">
+            <div class="panel-header">
+                <span class="panel-icon">🤝</span>
+                <span class="panel-title">3. Social Architecture</span>
+            </div>
+            <div class="mission-text">
+                আপনি আপনার চারপাশের ৫ জন মানুষের গড় (Average)। আপনার সার্কেল অডিট করুন।
+            </div>
+            <div class="action-point" style="border-color: var(--highlight-red);">
+                <span class="tag" style="color:var(--highlight-red)">Directive:</span>
+                "Command Good, Forbid Evil." আপনার কর্মক্ষেত্রে বা সোসাইটিতে এমন একটি কালচার বা সিস্টেম দাঁড় করান যা অন্যদের পাপ থেকে বাঁচায় এবং নেক কাজে উৎসাহ দেয়।
+            </div>
+        </div>
+
+        <div class="panel mod-legacy">
+            <div class="panel-header">
+                <span class="panel-icon">♾️</span>
+                <span class="panel-title">4. The Legacy Code</span>
+            </div>
+            <div class="mission-text">
+                মৃত্যু মানে সিস্টেম শাটডাউন, কিন্তু আপনার প্রসেস ব্যাকগ্রাউন্ডে রান করা উচিত (Sadaqah Jariyah)।
+            </div>
+            <div class="action-point" style="border-color: #bd93f9;">
+                <span class="tag" style="color:#bd93f9">Directive:</span>
+                এমন একটি প্রোজেক্ট হাতে নিন (বই, মসজিদ, এতিমখানা, বা অ্যাপ) যা কেয়ামত পর্যন্ত আপনার 'রয়্যালটি ইনকাম' (সওয়াব) জেনারেট করবে।
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="system-status">
+            >> MISSION: REPRESENT ISLAM WITH EXCELLENCE.
+        </div>
+        <div style="text-align: right;">
+            <div style="font-weight:bold; color:var(--text-main);">ইহতিশামুল হক নাঈম</div>
+            <div style="font-size:0.8em; color:#666;">AI Engineer & Islamic Scholar</div>
+            <div class="social-links" style="margin-top:5px;">
+                <a href="https://www.facebook.com/naeemazhar2" target="_blank">FACEBOOK</a>
+                <a href="https://www.youtube.com/@IHTISHAMUL" target="_blank">YOUTUBE</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>
